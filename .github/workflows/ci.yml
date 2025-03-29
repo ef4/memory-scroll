@@ -31,7 +31,7 @@ jobs:
         run: pnpm test
       - id: set-matrix
         run: |
-          matrix_json=$(pnpm dlx @embroider/try list)
+          matrix_json=$(pnpm -s dlx @embroider/try list)
           echo "matrix=$matrix_json" >> $GITHUB_OUTPUT
 
   compatibility:
