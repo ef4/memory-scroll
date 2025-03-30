@@ -15,6 +15,8 @@ jobs:
     name: "Tests"
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
 
     steps:
       - uses: actions/checkout@v4
@@ -29,11 +31,19 @@ jobs:
         run: pnpm lint
       - name: Run Tests
         run: pnpm test
+      - id: set-matrix
+        run: |
+          echo "matrix=$(pnpm -s dlx @embroider/try list)" >> $GITHUB_OUTPUT
 
-  floating:
-    name: "Floating Dependencies"
+  compatibility:
+    needs: ["test"]
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix: ${{fromJson(needs.test.outputs.matrix)}}
+
+    name: "${{ matrix.name }}"
 
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +52,8 @@ jobs:
         with:
           node-version: 18
           cache: pnpm
+      - name: Apply Scenario
+        run: pnpm dlx @embroider/try apply ${{ matrix.name }}
       - name: Install Dependencies
         run: pnpm install --no-lockfile
       - name: Run Tests
