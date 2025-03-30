@@ -33,7 +33,7 @@ jobs:
         run: pnpm test
       - id: set-matrix
         run: |
-          echo "matrix=$(pnpm -s dlx @embroider/try@>=0.0.5 list)" >> $GITHUB_OUTPUT
+          echo "matrix=$(pnpm -s dlx @embroider/try list)" >> $GITHUB_OUTPUT
 
   compatibility:
     needs: ["test"]
