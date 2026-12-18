@@ -1,18 +1,26 @@
 {
   "solution": {
     "memory-scroll": {
-      "impact": "patch",
-      "oldVersion": "2.0.0",
-      "newVersion": "2.0.1",
+      "impact": "minor",
+      "oldVersion": "2.0.1",
+      "newVersion": "2.1.0",
       "tagName": "latest",
       "constraints": [
         {
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
+        },
+        {
           "impact": "patch",
-          "reason": "Appears in changelog section :bug: Bug Fix"
+          "reason": "Appears in changelog section :memo: Documentation"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2025-03-24)\n\n* memory-scroll 2.0.1 (patch)\n\n#### :bug: Bug Fix\n* `memory-scroll`\n  * [#34](https://github.com/ef4/memory-scroll/pull/34) fix event listener in document ([@ef4](https://github.com/ef4))\n  * [#32](https://github.com/ef4/memory-scroll/pull/32) don't inline the decorators runtime ([@ef4](https://github.com/ef4))\n\n#### Committers: 1\n- Edward Faulkner ([@ef4](https://github.com/ef4))\n"
+  "description": "## Release (2026-12-18)\n\n* memory-scroll 2.1.0 (minor)\n\n#### :rocket: Enhancement\n* `memory-scroll`\n  * [#40](https://github.com/ef4/memory-scroll/pull/40) Add rememberPaneScroll modifier and RememberPaneScroll component ([@ef4](https://github.com/ef4))\n\n#### :memo: Documentation\n* `memory-scroll`\n  * [#35](https://github.com/ef4/memory-scroll/pull/35) fix: syntax highlighting in readme ([@IgnaceMaes](https://github.com/IgnaceMaes))\n\n#### :house: Internal\n* `memory-scroll`\n  * [#39](https://github.com/ef4/memory-scroll/pull/39) Update release-plan and fix CI deps ([@ef4](https://github.com/ef4))\n  * [#38](https://github.com/ef4/memory-scroll/pull/38) older ember test support ([@ef4](https://github.com/ef4))\n  * [#37](https://github.com/ef4/memory-scroll/pull/37) testing a new ci setup ([@ef4](https://github.com/ef4))\n\n#### Committers: 2\n- Edward Faulkner ([@ef4](https://github.com/ef4))\n- Ignace Maes ([@IgnaceMaes](https://github.com/IgnaceMaes))\n"
 }
