@@ -54,6 +54,26 @@ import rememberDocumentScroll from "memory-scroll/modifiers/remember-document-sc
 
 Its key works the same way as `memoryScroll`, but it reads and writes `document.documentElement.scrollTop()`.
 
+## rememberPaneScroll
+
+If the element that scrolls outlives the content you want to remember the position for, put this on the content instead:
+
+```glimmer-ts
+import rememberPaneScroll from "memory-scroll/modifiers/remember-pane-scroll";
+
+<template>
+  {{#if this.results.isReady}}
+    <div {{rememberPaneScroll key=this.resultsKey}}>
+      {{#each this.results.data as |item|}}
+        <a href={{item.url}}>{{item.name}}</a>
+      {{/each}}
+    </div>
+  {{/if}}
+</template>
+```
+
+It reads and writes the `scrollTop` of the element's nearest ancestor that scrolls vertically (whose `overflow-y` is `auto` or `scroll`), or of the document when it has none. Its key works the same way as `memoryScroll`'s. Because it restores the position when the content renders, it suits a pane that a layout keeps while its routes come and go, and content that only renders once its data has loaded: restoring when the pane itself rendered would find nothing yet to scroll back to.
+
 ## scrollTo
 
 This modifier always scrolls the document to the given position when it renders and when the key changes.
@@ -115,6 +135,22 @@ import RememberDocumentScroll from "memory-scroll/components/remember-document-s
 ```
 
 Its key works the same way as `MemoryScroll`, but it reads and writes `document.documentElement.scrollTop()`.
+
+## RememberPaneScroll
+
+The component form of `rememberPaneScroll`: it remembers the scroll position of the nearest scrolling ancestor of the `<div>` it renders, restoring it when it renders.
+
+```glimmer-ts
+import RememberPaneScroll from "memory-scroll/components/remember-pane-scroll";
+
+<template>
+  <RememberPaneScroll @key="results/{{this.page}}">
+    {{#each this.results as |item|}}
+      <a href={{item.url}}>{{item.name}}</a>
+    {{/each}}
+  </RememberPaneScroll>
+</template>
+```
 
 ## ScrollTo
 
