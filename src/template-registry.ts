@@ -4,17 +4,21 @@
 
 import type MemoryScroll from './components/memory-scroll.gts';
 import type RememberDocumentScroll from './components/remember-document-scroll.gts';
+import type RememberPaneScroll from './components/remember-pane-scroll.gts';
 import type ScrollTo from './components/scroll-to.gts';
 
 import type memoryScroll from './modifiers/memory-scroll.ts';
 import type rememberDocumentScroll from './modifiers/remember-document-scroll.ts';
+import type rememberPaneScroll from './modifiers/remember-pane-scroll.ts';
 import type scrollTo from './modifiers/scroll-to.ts';
 
 export default interface Registry {
   MemoryScroll: typeof MemoryScroll;
   RememberDocumentScroll: typeof RememberDocumentScroll;
+  RememberPaneScroll: typeof RememberPaneScroll;
   ScrollTo: typeof ScrollTo;
   memoryScroll: typeof memoryScroll;
   rememberDocumentScrolll: typeof rememberDocumentScroll;
+  rememberPaneScroll: typeof rememberPaneScroll;
   scrollTo: typeof scrollTo;
 }
