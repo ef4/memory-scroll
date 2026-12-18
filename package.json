@@ -87,7 +87,7 @@
     "prettier-plugin-ember-template-tag": "^2.0.4",
     "qunit": "^2.24.1",
     "qunit-dom": "^3.4.0",
-    "release-plan": "^0.16.0",
+    "release-plan": "^0.20.1",
     "rollup": "^4.22.5",
     "rollup-plugin-copy": "^3.5.0",
     "testem": "^3.15.2",
